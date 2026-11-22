@@ -17,6 +17,7 @@ button {
 
 input {
     height: 35px;
+    max-width: 350px;
     font-size: x-large; /*Comment agrandir les checkboxes?????????!!!!!!!!!!!!!!!!! */
 }
 h1 {
@@ -29,17 +30,44 @@ h2 {
     color: limegreen;
     margin-top: 10px;
 }
+
 label {
     font-weight: bold;
     font-size: x-large;
-    
 }
 
 .case {
     font-size: 3rem;
     line-height: 1.1;
-    display:  grid;
+    display: grid;
     grid-template-columns: 1em auto;
     gap: 0.5em;
     align-items: center;
+}
+
+#contenu > section {
+    flex-grow: 1;
+}
+#section-tableau {
+    margin-right: 50px;
+    margin-left: 50px;
+}
+th,
+td {
+    border-style: solid;
+    padding: 15px;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: larger;
+    font-weight: bold;
+}
+
+.premiere {
+    width: 20px;
+}
+
+caption {
+    font-size: xx-large;
 }

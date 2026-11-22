@@ -12,12 +12,16 @@
     </head>
     <body>
         <header>
-            <img src="assets/images/logoMomo.png" alt="logo du Collège Montmorency" />
-            <nav>
-                <li><a href="index.html"></a>Accueil et identification</li>
-                <li><a href="jeu.html"></a>Règles</li>
-                <li><a href="regles.html"></a>Jouer</li>
-            </nav>
+            <div id="header-haut">
+                <img src="assets/images/logoMomo.png" alt="logo du Collège Montmorency" />
+                <nav>
+                    <li id="accueil"><a href="index.html">Accueil et identification</a></li>
+                    <div>
+                        <li><a href="regles.html">Règles</a></li>
+                        <li><a href="jeu.html">Jouer</a></li>
+                    </div>
+                </nav>
+            </div>
         </header>
         <main>
             <h1>Règles du challenge de calcul mental de Sami Sanad</h1>
@@ -52,13 +56,12 @@
                 </li>
             </ul>
 
-            <p>Source des données: /assets/data.json</p>
-
-            <footer>
-                <img src="assets/images/logoMomo.png" alt="logo du Collège Montmorency" />
-
-                <p>Challenge de calcul mental de Sami Sanad !</p>
-            </footer>
+            <p>Source des données: <a href="/assets/data.json">/assets/data.json</a></p>
         </main>
+        <footer>
+            <img src="assets/images/logoMomo.png" alt="logo du Collège Montmorency" />
+
+            <p>Challenge de calcul mental de Sami Sanad !</p>
+        </footer>
     </body>
 </html>

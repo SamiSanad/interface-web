@@ -5,6 +5,11 @@
     margin-bottom: 20px;
 }
 
+#header-haut img {
+    height: 35px;
+    width: 190px;
+}
+
 nav {
     width: 100%;
     display: flex;
@@ -54,6 +59,11 @@ footer p {
     font-size: 26px;
     font-weight: bold;
     color: darkblue;
+}
+
+footer img {
+    height: 35px;
+    width: 190px;
 }
 
 h1 {

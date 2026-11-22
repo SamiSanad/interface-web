@@ -1,0 +1,17 @@
+main {
+    font-family: 'Courier New', Courier, monospace;
+    max-width: 2000px;
+    margin: 0 auto;
+}
+h1 {
+    font-size: 50px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+
+    text-align: center;
+}
+
+li {
+    font-size: xx-large;
+    margin-bottom: 20px;
+}
