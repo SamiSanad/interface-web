@@ -69,3 +69,43 @@ footer img {
 h1 {
     color: darkblue;
 }
+
+@media (max-width: 480px) {
+    #header-haut img {
+        height: 14px;
+        width: 75px;
+    }
+
+    nav {
+        gap: 0;
+    }
+
+    nav li {
+        list-style: none;
+        margin-left: 2px;
+        margin-right: 2px;
+
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    nav > div {
+        display: flex;
+        gap: 5px;
+    }
+
+    footer img {
+        height: 14px;
+        width: 75px;
+    }
+
+    footer p {
+        font-size: 11px;
+        font-weight: bold;
+        color: darkblue;
+    }
+
+    footer {
+        gap: 5px;
+    }
+}

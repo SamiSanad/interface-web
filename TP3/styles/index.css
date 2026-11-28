@@ -6,6 +6,7 @@ form {
 
 #contenu {
     display: flex;
+    width: 100%;
 }
 
 button {
@@ -32,6 +33,7 @@ h2 {
 }
 
 label {
+    margin-top: 10px;
     font-weight: bold;
     font-size: x-large;
 }
@@ -51,6 +53,8 @@ label {
 #section-tableau {
     margin-right: 50px;
     margin-left: 50px;
+    width: 80%;
+    margin: 0 auto;
 }
 th,
 td {
@@ -70,4 +74,63 @@ table {
 
 caption {
     font-size: xx-large;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 16px;
+        margin-bottom: 0px;
+    }
+
+    h2 {
+        font-size: 12px;
+    }
+
+    button {
+        max-width: 150px;
+        height: 35px;
+        border-radius: 25px;
+        font-size: 14px;
+    }
+
+    label {
+        font-weight: bold;
+        font-size: 15px;
+        margin-top: 5px;
+    }
+
+    input {
+        height: 18px;
+        max-width: 90%;
+        font-size: 12px; /*Comment agrandir les checkboxes?????????!!!!!!!!!!!!!!!!! */
+    }
+
+    .case {
+        gap: 0.01em;
+    }
+
+    #contenu {
+        flex-direction: column;
+        row-gap: 20px;
+    }
+
+    #section-tableau {
+        margin-right: 0;
+        margin-left: 0;
+        width: 75%;
+        margin: 0 auto;
+    }
+
+    th,
+    td {
+        border-style: solid;
+        padding: 12px;
+    }
+    table {
+        font-size: large;
+    }
+
+    caption {
+        font-size: x-large;
+    }
 }
