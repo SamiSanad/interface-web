@@ -79,10 +79,10 @@ async function chargerOperations() {
                 sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             } else if (opAdSou.checked) {
                 const operations = data[0];
-                sessionStorage.setItem('choixOperations', operations);
+                sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             } else {
                 const operations = data[1];
-                sessionStorage.setItem('choixOperations', operations);
+                sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             }
         } else {
             if (
@@ -90,16 +90,15 @@ async function chargerOperations() {
                 (opAdSou.checked === false && opMulDiv.checked === false)
             ) {
                 const operations = data[5];
-                sessionStorage.setItem('choixOperations', operations);
+                sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             } else if (opAdSou.checked) {
                 const operations = data[3];
-                sessionStorage.setItem('choixOperations', operations);
+                sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             } else {
                 const operations = data[4];
-                sessionStorage.setItem('choixOperations', operations);
+                sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             }
         }
-       
     } catch (error) {
         //message.textContent = "Impossible de charger la carte."; METTRE UN TRUC COMME cela"!!!!!!!!!!!!!
         console.error(error.message);
