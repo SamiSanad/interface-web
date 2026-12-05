@@ -8,7 +8,7 @@
         <link rel="stylesheet" href="styles/main.css" />
         <link rel="stylesheet" href="styles/index.css" />
 
-        <script src="scripts/main.js" type="module"></script>
+        <script src="scripts/index.js" type="module"></script>
     </head>
     <body>
         <header>
@@ -34,11 +34,36 @@
             <div id="contenu">
                 <section>
                     <h2>Pour commencer à jouer, remplissez le formulaire ci-dessous :</h2>
-                    <form action="resultat.html" method="get">
+                    <form>
+                        <!--demander si action="resultat.html" method="post"  EST NÉCESSAIRE-->
                         <!--Changer nom du résultat si nécessaire!!!!!!!!!!!-->
                         <!-- Champs ici -->
                         <label for="nomJoueur">Entrez le nom du joueur</label>
-                        <input id="nomJoueur" name="nom" type="text" />
+                        <input
+                            id="nomJoueur"
+                            name="nom"
+                            type="text"
+                            pattern="([A-Z][a-z]+([\- ][A-Z][a-z]+)?)+"
+                            required
+                        />
+                        <!-- Corriger avec l'espace !!!!!!!!!!!!!!   ([A-Z][a-z]+([\- ][A-Z][a-z]+)?)+-->
+                        <div id="mode-difficulte">
+                            <div class="case">
+                                <input type="radio" id="facile" name="mode-diff" value="facile" />
+                                <label for="facile">Mode facile</label>
+                            </div>
+
+                            <div class="case">
+                                <input
+                                    type="radio"
+                                    id="difficile"
+                                    name="mode-diff"
+                                    value="difficile"
+                                    required
+                                />
+                                <label for="difficile">Mode difficile</label>
+                            </div>
+                        </div>
                         <div id="operations">
                             <div class="case">
                                 <input
@@ -46,8 +71,12 @@
                                     id="opAdSou"
                                     name="operations"
                                     value="additions-soustractions"
+                                    hidden
+                                    disabled
                                 />
-                                <label for="opAdSou">Additions/Soustractions</label>
+                                <label for="opAdSou" id="lblUn" hidden
+                                    >Additions/Soustractions</label
+                                >
                             </div>
 
                             <div class="case">
@@ -56,12 +85,16 @@
                                     id="opMulDiv"
                                     name="operations"
                                     value="multiplications-divisions"
+                                    hidden
+                                    disabled
                                 />
-                                <label for="opMulDiv">Multiplications/Divisions</label>
+                                <label for="opMulDiv" id="lblDeux" hidden
+                                    >Multiplications/Divisions</label
+                                >
                             </div>
                         </div>
 
-                        <button type="submit">Confirmer et jouer</button>
+                        <button type="button" disabled>Confirmer et jouer</button>
                     </form>
                 </section>
                 <section id="section-tableau">

@@ -1,0 +1,151 @@
+[
+    {
+        "operations": [
+            {
+                "operation": "2 + 2",
+                "reponse": 4
+            },
+            {
+                "operation": "40 - 26",
+                "reponse": 14
+            },
+            {
+                "operation": "11 - 7",
+                "reponse": 4
+            },
+            {
+                "operation": "75 + 8",
+                "reponse": 83
+            },
+            {
+                "operation": "62 + 50",
+                "reponse": 112
+            }
+        ]
+    },
+
+    {
+        "operations": [
+            {
+                "operation": "5 * 4",
+                "reponse": 20
+            },
+            {
+                "operation": "9 * 3",
+                "reponse": 27
+            },
+            {
+                "operation": "108 / 9",
+                "reponse": 12
+            },
+            {
+                "operation": "60 / 10",
+                "reponse": 6
+            },
+            {
+                "operation": "23 * 2",
+                "reponse": 46
+            }
+        ]
+    },
+
+    {
+        "operations": [
+            {
+                "operation": "2 + 2",
+                "reponse": 4
+            },
+            {
+                "operation": "40 - 26",
+                "reponse": 14
+            },
+            {
+                "operation": "108 / 9",
+                "reponse": 12
+            },
+            {
+                "operation": "60 / 10",
+                "reponse": 6
+            },
+            {
+                "operation": "23 * 2",
+                "reponse": 46
+            }
+        ]
+    },
+
+    {
+        "operations": [
+            {
+                "operation": "176 + 986",
+                "reponse": 1162
+            },
+            {
+                "operation": "8675 - 2087",
+                "reponse": 6588
+            },
+            {
+                "operation": "2276 + 857",
+                "reponse": 3133
+            },
+            {
+                "operation": "6780 + 9873",
+                "reponse": 16653
+            },
+            {
+                "operation": "2360 - 778",
+                "reponse": 15482
+            }
+        ]
+    },
+
+    {
+        "operations": [
+            {
+                "operation": "176 * 98",
+                "reponse": 17248
+            },
+            {
+                "operation": "11 * 2228",
+                "reponse": 24508
+            },
+            {
+                "operation": "2276 / 2",
+                "reponse": 1138
+            },
+            {
+                "operation": "6780 * 33",
+                "reponse": 223740
+            },
+            {
+                "operation": "13221 / 9",
+                "reponse": 1469
+            }
+        ]
+    },
+
+    {
+        "operations": [
+            {
+                "operation": "176 * 998",
+                "reponse": 175648
+            },
+            {
+                "operation": "1211 * 2228",
+                "reponse": 2698108
+            },
+            {
+                "operation": "25005 / 5",
+                "reponse": 5001
+            },
+            {
+                "operation": "6780 * 33",
+                "reponse": 223740
+            },
+            {
+                "operation": "13221 / 9",
+                "reponse": 1469
+            }
+        ]
+    }
+]
