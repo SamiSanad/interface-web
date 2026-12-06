@@ -12,14 +12,21 @@ const minuterie = document.querySelector('#minuterie');
 
 const operations = JSON.parse(sessionStorage.getItem('choixOperations'));
 let compteurQuestions = 0;
+let nbPoints = 0;
 
 bouton.addEventListener('click', () => {
-    jouerPartie();
+    compteurQuestions = 0;
+    nbPoints = 0;
+    jouerQuestion();
 });
 
-function jouerPartie() {
+function jouerQuestion() {
     let min = 1;
     let sec = 0;
+    const parOp = document.querySelector('#operation');
+
+    entree.hidden = false;
+    parOp.textContent = operations.operations[compteurQuestions].operation;
 
     minuterie.textContent = min + ' : ' + sec;
     const intervalId = setInterval(() => {
@@ -31,7 +38,10 @@ function jouerPartie() {
             if (sec === 1) {
                 compteurQuestions++;
                 clearInterval(intervalId);
-                jouerPartie();
+                entree.removeEventListener('change', changeEntree);
+                if (!siFinPartie()) {
+                    jouerQuestion();
+                }
             } else {
                 sec--;
             }
@@ -39,16 +49,65 @@ function jouerPartie() {
         }
     }, 1000);
 
-    entree.addEventListener(
-        'change',
-        () => {
-            if (entree.value === operations.operations[compteurQuestions].reponse) {
-                compteurQuestions++;
-                clearInterval(intervalId);
-                bouton.textContent = 'Réussi!!!' + compteurQuestions;
-                jouerPartie();
+    entree.addEventListener('change', changeEntree);
+
+    function changeEntree() {
+        if (entree.value === operations.operations[compteurQuestions].reponse) {
+            clearInterval(intervalId);
+            entree.removeEventListener('change', changeEntree);
+
+            nbPoints += min * 60 + sec;
+            compteurQuestions++;
+
+            if (!siFinPartie()) {
+                jouerQuestion();
             }
-        },
-        { once: true }
-    );
+        }
+    }
+}
+
+function siFinPartie() {
+    const parCalculez = document.querySelector('#calculez');
+    const parOp = document.querySelector('#operation');
+    let fin = false;
+    let index = 999;
+    let compteur = 0;
+
+    if (compteurQuestions === 5) {
+        fin = true;
+        entree.hidden = true;
+
+        parCalculez.textContent = 'PARTIE TERMINEE';
+        parOp.textContent = 'Votre score : ' + nbPoints + ' points';
+
+        const joueur = JSON.parse(localStorage.getItem('joueur-actif'));
+        joueur.score = nbPoints;
+
+        if (localStorage.getItem('leaderboard') === null) {
+            const meilleursScores = [joueur];
+            console.log(meilleursScores);
+            localStorage.setItem('leaderboard', JSON.stringify(meilleursScores));
+        } else {
+            const meilleursScores = JSON.parse(localStorage.getItem('leaderboard'));
+
+            for (const jou of meilleursScores) {
+                if (joueur.score > jou.score && index === 999) {
+                    index = compteur;
+                } else {
+                    compteur++;
+                }
+            }
+
+            if (index === 999) {
+                meilleursScores.push(joueur);
+            } else if (index === -1) {
+                meilleursScores.unshift(joueur);
+            } else {
+                meilleursScores.splice(index, 0, joueur);
+            }
+            localStorage.setItem('leaderboard', JSON.stringify(meilleursScores));
+            console.log(meilleursScores);
+        }
+    }
+    return fin;
 }

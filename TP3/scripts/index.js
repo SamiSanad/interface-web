@@ -10,8 +10,56 @@ champNom.addEventListener('change', () => {
 });
 
 window.addEventListener('load', () => {
+    let compteur = 0;
+
     if (sessionStorage.getItem('nomJoueur') !== null) {
         afficherNom(sessionStorage.getItem('nomJoueur'));
+    }
+
+    const meilleursScores = JSON.parse(localStorage.getItem('leaderboard'));
+
+    for (const joueur of meilleursScores) {
+        compteur++;
+    }
+
+    if (compteur >= 1) {
+        const jUn = document.querySelector('#joueurUn');
+        const scoreUn = document.querySelector('#scoreUn');
+
+        jUn.textContent = meilleursScores[0].nom;
+        scoreUn.textContent = meilleursScores[0].score;
+    }
+
+    if (compteur >= 2) {
+        const jDeux = document.querySelector('#joueurDeux');
+        const scoreDeux = document.querySelector('#scoreDeux');
+
+        jDeux.textContent = meilleursScores[1].nom;
+        scoreDeux.textContent = meilleursScores[1].score;
+    }
+
+    if (compteur >= 3) {
+        const jTrois = document.querySelector('#joueurTrois');
+        const scoreTrois = document.querySelector('#scoreTrois');
+
+        jTrois.textContent = meilleursScores[2].nom;
+        scoreTrois.textContent = meilleursScores[2].score;
+    }
+
+    if (compteur >= 4) {
+        const jQuatre = document.querySelector('#joueurQuatre');
+        const scoreQuatre = document.querySelector('#scoreQuatre');
+
+        jQuatre.textContent = meilleursScores[3].nom;
+        scoreQuatre.textContent = meilleursScores[3].score;
+    }
+
+    if (compteur >= 5) {
+        const jCinq = document.querySelector('#joueurCinq');
+        const scoreCinq = document.querySelector('#scoreCinq');
+
+        jCinq.textContent = meilleursScores[4].nom;
+        scoreCinq.textContent = meilleursScores[4].score;
     }
 });
 // Demander si je peux avoir un script par page HTML
