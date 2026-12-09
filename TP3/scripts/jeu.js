@@ -13,6 +13,7 @@ const entree = document.querySelector('input');
 const minuterie = document.querySelector('#minuterie');
 
 const operations = JSON.parse(sessionStorage.getItem('choixOperations'));
+console.log(operations);
 let compteurQuestions = 0;
 let nbPoints = 0;
 
@@ -31,16 +32,19 @@ function jouerQuestion() {
     const parOp = document.querySelector('#operation');
 
     entree.hidden = false;
+    minuterie.textContent = min + ' : ' + sec;
     parOp.textContent = operations.operations[compteurQuestions].operation;
 
-    minuterie.textContent = min + ' : ' + sec;
     const intervalId = setInterval(() => {
         if (min === 1) {
             min--;
             sec = 59;
             minuterie.textContent = min + ' : ' + sec;
         } else {
-            if (sec === 1) {
+            if (sec <= 1) {
+                if (sec > 0) {
+                    sec--;
+                }
                 compteurQuestions++;
                 clearInterval(intervalId);
                 entree.removeEventListener('change', changeEntree);
@@ -76,6 +80,14 @@ function jouerQuestion() {
             if (!siFinPartie()) {
                 jouerQuestion();
             }
+        } else {
+            if (min === 1) {
+                min = 0;
+                sec = 55;
+            } else {
+                sec -= 5;
+            }
+            minuterie.textContent = min + ' : ' + sec;
         }
     }
 }
@@ -91,6 +103,9 @@ function siFinPartie() {
         fin = true;
         entree.hidden = true;
 
+        if (sessionStorage.getItem('difficulte') === 'difficile') {
+        }
+        nbPoints *= 1.5;
         parCalculez.textContent = 'PARTIE TERMINEE';
         parOp.textContent = 'Votre score : ' + nbPoints + ' points';
 
@@ -120,7 +135,6 @@ function siFinPartie() {
                 meilleursScores.splice(index, 0, joueur);
             }
             localStorage.setItem('leaderboard', JSON.stringify(meilleursScores));
-            console.log(meilleursScores);
         }
     }
     return fin;

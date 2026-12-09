@@ -135,16 +135,16 @@
                 "reponse": "2698108"
             },
             {
-                "operation": "25005 / 5",
-                "reponse": "5001"
+                "operation": "2276 + 857",
+                "reponse": "3133"
             },
             {
-                "operation": "6780 * 33",
-                "reponse": "223740"
+                "operation": "6780 + 9873",
+                "reponse": "16653"
             },
             {
-                "operation": "13221 / 9",
-                "reponse": "1469"
+                "operation": "2360 - 778",
+                "reponse": "1582"
             }
         ]
     }

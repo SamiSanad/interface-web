@@ -62,9 +62,6 @@ window.addEventListener('load', () => {
         scoreCinq.textContent = meilleursScores[4].score;
     }
 });
-// Demander si je peux avoir un script par page HTML
-// Aussi, si je dois vérifier qu' un nom est saisi pour le formulaire
-// C'est quoi le DOM dynamique?
 
 const radioFacile = document.querySelector('#facile');
 const radioDifficile = document.querySelector('#difficile');
@@ -105,19 +102,9 @@ formulaire.addEventListener('input', () => {
 });
 
 btnSubmit.addEventListener('click', () => {
+    btnSubmit.textContent = 'Confirmer et jouer';
     const joueur = new Joueur(sessionStorage.getItem('nomJoueur'), null);
-    localStorage.setItem('joueur-actif', JSON.stringify(joueur)); // VOIR POUR LES JOUEURS AUX NOMS IDENTIQUES QUI VONT Être ÉCRASÉS, GÉRER DANS INPUT SI POSSIBLE
-
-    //vider les zones (value) et les champs
-    champNom.value = '';
-    radioFacile.checked = false;
-    radioDifficile.checked = false;
-    opAdSou.checked = false;
-    opMulDiv.checked = false;
-    opAdSou.hidden = true;
-    opMulDiv.hidden = true;
-    lblUn.hidden = true;
-    lblDeux.hidden = true;
+    localStorage.setItem('joueur-actif', JSON.stringify(joueur));
 
     chargerOperations();
 });
@@ -128,21 +115,24 @@ async function chargerOperations() {
         if (!reponse.ok) throw new Error('Erreur HTTP ' + reponse.status);
 
         const data = await reponse.json();
-        //console.log(data[0].operations[0].reponse); // À SUPPRIMER!!!!!!!!!!!!!!!
 
         if (radioFacile.checked) {
-            //FAIRE LES FETCH ICI!!!!!
+            sessionStorage.setItem('difficulte', 'facile');
+
             if (opAdSou.checked && opMulDiv.checked) {
                 const operations = data[2];
                 sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             } else if (opAdSou.checked) {
                 const operations = data[0];
                 sessionStorage.setItem('choixOperations', JSON.stringify(operations));
+                console.log(operations);
             } else {
                 const operations = data[1];
                 sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             }
         } else {
+            sessionStorage.setItem('difficulte', 'difficile');
+
             if (
                 (opAdSou.checked && opMulDiv.checked) ||
                 (opAdSou.checked === false && opMulDiv.checked === false)
@@ -156,9 +146,23 @@ async function chargerOperations() {
                 const operations = data[4];
                 sessionStorage.setItem('choixOperations', JSON.stringify(operations));
             }
+            champNom.value = '';
+            radioFacile.checked = false;
+            radioDifficile.checked = false;
+            opAdSou.checked = false;
+            opMulDiv.checked = false;
+            opAdSou.hidden = true;
+            opMulDiv.hidden = true;
+            lblUn.hidden = true;
+            lblDeux.hidden = true;
         }
     } catch (error) {
-        //message.textContent = "Impossible de charger la carte."; METTRE UN TRUC COMME cela"!!!!!!!!!!!!!
+        btnSubmit.textContent = 'Impossible de charger la carte.';
         console.error(error.message);
     }
 }
+
+const btnReset = document.querySelector('#btnReset');
+btnReset.addEventListener('click', () => {
+    localStorage.removeItem('leaderboard');
+});

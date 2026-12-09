@@ -19,7 +19,7 @@ button {
 input {
     height: 35px;
     max-width: 350px;
-    font-size: x-large; /*Comment agrandir les checkboxes?????????!!!!!!!!!!!!!!!!! */
+    font-size: x-large;
 }
 h1 {
     font-size: 50px;
@@ -76,6 +76,10 @@ caption {
     font-size: xx-large;
 }
 
+#btnReset {
+    margin-top: 10px;
+}
+
 @media (max-width: 480px) {
     h1 {
         font-size: 16px;
@@ -102,7 +106,7 @@ caption {
     input {
         height: 18px;
         max-width: 90%;
-        font-size: 12px; /*Comment agrandir les checkboxes?????????!!!!!!!!!!!!!!!!! */
+        font-size: 12px;
     }
 
     .case {
