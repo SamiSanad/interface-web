@@ -7,6 +7,8 @@ window.addEventListener('load', () => {
 });
 
 const bouton = document.querySelector('button');
+
+const boutonDeux = document.querySelector('#deuxBtn');
 const entree = document.querySelector('input');
 const minuterie = document.querySelector('#minuterie');
 
@@ -17,6 +19,9 @@ let nbPoints = 0;
 bouton.addEventListener('click', () => {
     compteurQuestions = 0;
     nbPoints = 0;
+    bouton.disabled = true;
+    boutonDeux.disabled = false;
+
     jouerQuestion();
 });
 
@@ -50,6 +55,15 @@ function jouerQuestion() {
     }, 1000);
 
     entree.addEventListener('change', changeEntree);
+
+    boutonDeux.addEventListener('click', () => {
+        bouton.disabled = false;
+        boutonDeux.disabled = true;
+
+        clearInterval(intervalId);
+        entree.removeEventListener('change', changeEntree);
+        parOp.textContent = 'Aucun calcul pour le moment';
+    });
 
     function changeEntree() {
         if (entree.value === operations.operations[compteurQuestions].reponse) {

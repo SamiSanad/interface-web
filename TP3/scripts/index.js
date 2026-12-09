@@ -109,6 +109,16 @@ btnSubmit.addEventListener('click', () => {
     localStorage.setItem('joueur-actif', JSON.stringify(joueur)); // VOIR POUR LES JOUEURS AUX NOMS IDENTIQUES QUI VONT Être ÉCRASÉS, GÉRER DANS INPUT SI POSSIBLE
 
     //vider les zones (value) et les champs
+    champNom.value = '';
+    radioFacile.checked = false;
+    radioDifficile.checked = false;
+    opAdSou.checked = false;
+    opMulDiv.checked = false;
+    opAdSou.hidden = true;
+    opMulDiv.hidden = true;
+    lblUn.hidden = true;
+    lblDeux.hidden = true;
+
     chargerOperations();
 });
 

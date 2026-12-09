@@ -19,8 +19,6 @@ button {
     width: 300px;
     font-size: 65px;
 
-    grid-column: 2 / 3;
-    grid-row: 2 / 3;
     justify-self: center;
 }
 
@@ -48,6 +46,7 @@ h2 {
     height: 150px;
     margin: 0 auto;
     column-gap: 15px;
+    row-gap: 10px;
 }
 
 #zone-jeu {
